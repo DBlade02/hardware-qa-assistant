@@ -1,0 +1,120 @@
+# Laptop Q&A
+ 
+A local Python CLI for Linux and Windows that answers hardware questions using live read-only probes. See [Architecture](ARCHITECTURE.md) and [Demo and interview notes](INTERVIEW.md).
+
+## Quick start
+
+For Windows, read WINDOWS.txt and double-click Start-Windows.bat. The instructions below cover Linux.
+
+Extract the ZIP, open a terminal in the project folder and run with Python 3.9+ on Linux.
+No pip packages required.
+
+    python3 hardware.py
+    python3 hardware.py "Is my SSD NVMe?"
+    python3 hardware.py --json overview
+    python3 -m unittest -v
+
+Try "How much RAM do I have?", "Can I add more?", then "And what about the GPU?".
+Use /reset to clear the last topic and /quit to exit.
+
+## Local LLM
+
+With Ollama running and a tool-capable model already installed, substitute its local tag below.
+
+    python3 hardware.py --model qwen3:1.7b
+
+Default mode uses English keywords with no network calls. Model mode sends only
+the current question, previous topic and tool definitions to 127.0.0.1:11434/api/chat.
+Use a locally hosted model and disable cloud features or disconnect networking for strict offline use.
+The program keeps no chat log. Server logging depends on your setup.
+The model chooses argument-free tools. Python checks names and arguments, runs the probes,
+then renders normalized readings directly. Model prose is discarded. Empty native calls trigger a structured JSON retry. Errors or empty
+selections fall back to keywords. Routing can misunderstand questions.
+Answers are topic summaries. Unsupported details such as VRAM, benchmark performance
+and specific compatible parts require other evidence.
+
+## Optional memory check
+
+Run the chatbot as a normal user. If dmidecode cannot read firmware and you have
+administrator access, run this separate check in Bash on the same laptop.
+
+    report=$(mktemp) && (
+      trap 'rm -f "$report"' EXIT
+      sudo dmidecode --type memory > "$report" &&
+      python3 hardware.py --memory-file "$report" "Can I add more RAM?"
+    )
+
+The report may include serial numbers. Keep it private. Use a fresh report after hardware changes.
+The app never requests elevated privileges. Missing or inconsistent tables, multiple
+system memory arrays and unknown slot sizes can prevent upgrade estimates.
+A 64 GiB array with 16 GiB installed leaves 48 GiB of total headroom.
+That does not establish a single-module limit or whether memory is removable.
+
+## Inspection boundaries
+
+Fixed commands use system directories, no shell, no user arguments and a five-second timeout.
+Linux procfs provides usable memory and CPU fallback. sysfs provides battery data,
+block device fallback and PCI display IDs when lspci is missing. Optional tools include
+util-linux (lsblk, lscpu), pciutils (lspci) and dmidecode.
+Disk sizes use decimal GB. Non-rotating media alone cannot establish NVMe.
+USB bridges may conceal the underlying protocol. A VM, container or WSL can show
+virtual hardware or omit devices. Run directly on the target Linux installation.
+
+## Two-minute demonstration
+
+From the extracted laptop directory, run the following command. Fictional readings
+come from demo.json. No device probes run in demo mode.
+
+    sh run.sh --demo --trace
+
+Try these questions in order.
+
+1. How much RAM do I have?
+2. Can I add more?
+3. Is my SSD NVMe?
+4. How much is free?
+5. And what about the GPU?
+6. What is my battery health?
+7. /reset
+8. overview
+9. /quit
+
+The sample has 16 GiB installed, and
+125 GB available on the root filesystem. Filesystem space excludes other mounts.
+Run sh run.sh --trace without --demo to inspect the current Linux system.
+Trace goes to stderr and shows how tools were selected. Use --json with one
+quoted question for machine-readable output. Demo JSON has a demo flag.
+
+## Setting up the optional model
+
+Install Ollama for Linux from https://ollama.com/download/linux if needed.
+If the service is not running, start ollama serve in a separate terminal.
+Download a tool-capable model once while online, then check it locally.
+The example tag is configurable. Model downloads need network and disk space.
+
+    ollama pull qwen3:1.7b
+    python3 check_model.py qwen3:1.7b
+    sh run.sh --model qwen3:1.7b --trace
+
+The check sends four synthetic questions to the local server. It exits nonzero
+if a tool is wrong or unavailable. No fallback is used by the check.
+The interactive app can still use rules if the model fails. Trace lines starting
+with "model" identify successful model routing. Use --demo with --model to
+exercise routing with the sample laptop. Only use a trusted local server.
+
+## Design and verification
+
+The router receives one question and the last unambiguous topic. Multiple topics
+clear context. The dispatcher accepts only known tool names with empty arguments.
+Each selected probe runs at most once per turn, so changing readings stay fresh.
+The renderer uses the normalized facts and ignores any text generated by the model.
+The space tool reads root filesystem usage through Python's disk_usage function.
+Battery health is full capacity divided by design capacity using matching units.
+Visible core counts use distinct package and core ID pairs from /proc/cpuinfo.
+
+Run python3 -B -m unittest -v to reproduce TEST_RESULTS.txt. The HTTP integration
+test uses a temporary loopback server with a scripted response. It verifies the
+request and tool dispatch protocol independently of inference. The live model
+check is separate. The development environment exposed limited virtual hardware.
+For physical acceptance, compare the overview with Linux system information and
+check firmware module sizes against the laptop's service documentation.

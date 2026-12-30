@@ -1,0 +1,24 @@
+Windows 11 quick start
+
+1. Extract the entire archive. Open the laptop folder.
+2. Install Python 3.9 or newer from https://www.python.org/downloads/ if needed.
+3. Double-click Start-Windows.bat. No administrator privileges required.
+4. Ask "How much RAM do I have?", "Can I add more?" or "Is my SSD NVMe?"
+5. Type /quit to exit.
+
+Alternative: type powershell in the folder address bar and press Enter.
+Run python hardware.py --trace for live readings.
+Run python hardware.py --demo for fictional hardware.
+Run python -m unittest -v to test.
+For a local Ollama model, use python hardware.py --model qwen3:1.7b --trace
+after installing Ollama and downloading that model. See README.md.
+
+Windows uses fixed read-only Windows PowerShell queries with an 18-second timeout
+per topic. The model cannot supply command text. Battery charge is supported,
+but Windows battery health is not measured. Space means the Windows system drive.
+Storage controllers may hide the SSD interface. Missing or inaccessible data is
+reported as unknown. Do not run Linux dmidecode commands on Windows.
+
+Linux remains the assignment target. In Ubuntu or WSL, open the project directory
+and run python3 hardware.py --trace. WSL may show virtual devices and memory.
+The automated suite ran on Linux with sample Windows records, not live Windows.

@@ -1,0 +1,34 @@
+test_closed_commands (test_hardware.Tests.test_closed_commands) ... ok
+test_context (test_hardware.Tests.test_context) ... ok
+test_cpu (test_hardware.Tests.test_cpu) ... ok
+test_denied (test_hardware.Tests.test_denied) ... ok
+test_disk (test_hardware.Tests.test_disk) ... ok
+test_incomplete (test_hardware.Tests.test_incomplete) ... ok
+test_model (test_hardware.Tests.test_model) ... ok
+test_upgrade (test_hardware.Tests.test_upgrade) ... ok
+test_conversation (test_integration.Integration.test_conversation) ... ok
+test_free (test_integration.Integration.test_free) ... ok
+test_full (test_integration.Integration.test_full) ... ok
+test_json (test_integration.Integration.test_json) ... ok
+test_loopback (test_integration.Integration.test_loopback) ... ok
+test_missing_binary (test_integration.Integration.test_missing_binary) ... ok
+test_timeout (test_integration.Integration.test_timeout) ... ok
+test_unknown_interface (test_integration.Integration.test_unknown_interface) ... ok
+test_unknown_measurement (test_integration.Integration.test_unknown_measurement) ... ok
+test_firmware (test_retry.Retry.test_firmware) ... ok
+test_invalid (test_retry.Retry.test_invalid) ... No valid tool call. Retrying with model JSON selection.
+ok
+test_json (test_retry.Retry.test_json) ... No valid tool call. Retrying with model JSON selection.
+ok
+test_live_followup (test_retry.Retry.test_live_followup) ... ok
+test_battery (test_windows.WindowsTests.test_battery) ... ok
+test_cpu (test_windows.WindowsTests.test_cpu) ... ok
+test_drive (test_windows.WindowsTests.test_drive) ... ok
+test_gpu (test_windows.WindowsTests.test_gpu) ... ok
+test_memory (test_windows.WindowsTests.test_memory) ... ok
+test_missing_array (test_windows.WindowsTests.test_missing_array) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.586s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "memory": {"MemTotal": 15.54, "MemAvailable": 8.25, "slots_GiB": [16, 0], "limit_GiB": 64, "modules": ["16 GiB DDR4 at 3200 MT/s"]},
+  "cpu": {"model": "Example mobile processor", "threads": 12, "cores": 6},
+  "storage": [{"name": "nvme0n1", "model": "Example SSD", "transport": "nvme", "bytes": 512000000000, "rotational": false}],
+  "gpu": ["Integrated graphics (sample)", "Discrete graphics (sample)"],
+  "battery": [{"name": "BAT0", "charge": "78", "status": "Discharging", "health": 86.5}],
+  "space": {"total": 400000000000, "free": 125000000000}
+}
